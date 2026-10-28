@@ -1,0 +1,9 @@
+case/*.stp
+case/*.STEP
+case/*.7z
+build/*
+!build/fitcheck.py
+!build/mesh_v3.py
+!build/walls.py
+__pycache__/
+*.FCStd1

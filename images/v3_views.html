@@ -1,0 +1,107 @@
+<title>V3000 Castor Bars</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one shop-sheet column; a legend strip, then render plates with numbered captions, then the part list. */
+:root {
+  --bg: #eef0f2; --surface: #fafbfc; --fg: #16191d; --fg2: #4b525c; --line: #d3d8de;
+  --left: #c98a22; --right: #c25a1f; --filter: #4e6188; --castor: #2b2b2b;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121417; --surface: #1b1e22; --fg: #eef0f3; --fg2: #b3bac4; --line: #2d3238;
+  --left: #e3a33a; --right: #e07a3d; --filter: #8ea2cf; --castor: #9aa0a8; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121417; --surface: #1b1e22; --fg: #eef0f3; --fg2: #b3bac4; --line: #2d3238;
+  --left: #e3a33a; --right: #e07a3d; --filter: #8ea2cf; --castor: #9aa0a8; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--body); }
+.wrap { max-width: 64rem; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 36px; }
+header { display: grid; gap: 10px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg2); }
+h1 { font: 700 clamp(2rem, 5vw, 3rem)/1.05 var(--display); margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font: 700 1.25rem/1.2 var(--display); margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 66ch; color: var(--fg2); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--fg2); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+figure { margin: 0; display: grid; gap: 12px; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; background: #c8c8c8; }
+figcaption { display: grid; gap: 4px; }
+.num { font: 500 12px var(--mono); color: var(--fg2); letter-spacing: .06em; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 28px; }
+.pair > * { min-width: 0; }
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 12px; }
+.spec { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: grid; gap: 4px; }
+.spec b { font: 600 15px var(--body); color: var(--fg); }
+.spec span { font-size: 14px; color: var(--fg2); }
+.spec code { font: 13px var(--mono); color: var(--fg); }
+</style>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Lian Li V3000 Plus · castor adaptor v3 · rendered on Lian Li's case model</div>
+    <h1>V3000 Castor Bars</h1>
+    <p>Two printed bars replace the four corner inserts. Each runs the full width under the case, screws flush to the bottom panel through the original foot holes, and carries a castor right at each corner. Castors are a simplified 2" stand-in, shown rolling forward, so every wheel trails toward the back.</p>
+    <div class="legend">
+      <span><i style="background: var(--left)"></i>Left half of each bar</span>
+      <span><i style="background: var(--right)"></i>Right half</span>
+      <span><i style="background: var(--filter)"></i>Dust filter, slid 72 mm forward</span>
+      <span><i style="background: var(--castor)"></i>Castor stand-in</span>
+    </div>
+  </header>
+
+  <figure>
+    <img src="v3_underside.png" alt="Case seen from below the front-left corner, with both bars and four castors fitted" width="1600" height="1000">
+    <figcaption><span class="num">VIEW 1 · FROM BELOW, FRONT-LEFT</span><h2>Both bars fitted</h2>
+      <p>Front bar at the top right, rear bar at the bottom left. The castors sit at the four corners, 1.5 mm in from the case sides and flush with the ends. Both bars sit flush on the panel across their full width; the loose dust filter (blue) slides forward out of the rear bar's way.</p></figcaption>
+  </figure>
+
+  <div class="pair">
+    <figure>
+      <img src="v3_rear_corner.png" alt="Close-up of the rear-left corner from below" width="1400" height="950">
+      <figcaption><span class="num">VIEW 2 · REAR CORNER</span><h2>Rear bar</h2>
+        <p>25 mm thick and flat across the whole width. The filter sits just in front of it, and its fixed rail on the right stops 8 mm short. The lighter strip in the middle is where the two halves overlap and bolt together.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="v3_front_corner.png" alt="Close-up of the front-left corner from below" width="1400" height="950">
+      <figcaption><span class="num">VIEW 3 · FRONT CORNER</span><h2>Front bar</h2>
+        <p>The castor plate ends flush with the front edge, just behind the front panel's corner blocks. Pockets in the top of the bar clear the logo light and the RGB plug.</p></figcaption>
+    </figure>
+  </div>
+
+  <figure>
+    <img src="v3_exploded.png" alt="Exploded view: each bar's two halves dropped below the case and pulled apart" width="1600" height="1000">
+    <figcaption><span class="num">VIEW 4 · EXPLODED</span><h2>How the halves go together</h2>
+      <p>Each bar prints as two halves. The left half has the lower half of the overlap and the right half has the upper half. They bolt together from below with 4 × M5 on the floor first; then the whole bar lifts up to the panel and takes the original screws.</p></figcaption>
+  </figure>
+
+  <div class="pair">
+    <figure>
+      <img src="v3_side.png" alt="Left side view of the case standing on the castors" width="1500" height="1200">
+      <figcaption><span class="num">VIEW 5 · LEFT SIDE</span><h2>Stance front to back</h2>
+        <p>Wheels near the ends of the case. The rear wheels trail past the back edge when rolling forward.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="v3_rear_view.png" alt="Rear view of the case on its castors" width="1100" height="1300">
+      <figcaption><span class="num">VIEW 6 · FROM THE BACK</span><h2>Stance side to side</h2>
+        <p>The castor pivots are 26.5 mm in from each side, versus about 40 mm with the v2 inserts, so the tall case has a wider base where it's most likely to tip.</p></figcaption>
+    </figure>
+  </div>
+
+  <figure>
+    <img src="v3_nut_wells.png" alt="Top of the front-left half showing four hex castor nut wells, with 18 hex nut plugs laid out behind it" width="1400" height="1000">
+    <figcaption><span class="num">VIEW 7 · TOP OF A BAR HALF</span><h2>Castor nut wells and plugs</h2>
+      <p>On the bench, before lifting the bar: drop an M5 nut into each hex well, then push a plug (grey, 18 mm) in on top. Once the bar is screwed to the panel, the panel holds the plugs down, so the nuts can't lift while you thread the castor bolts in from below. The four round holes on the right are the middle joint.</p></figcaption>
+  </figure>
+
+  <section class="specs" aria-label="Key dimensions">
+    <div class="spec"><b>Printed parts</b><span>4 halves: <code>bar_front_left/right</code> 169 × 80 mm, <code>bar_rear_left/right</code> 169 × 118 mm, plus 18 nut plugs</span></div>
+    <div class="spec"><b>Castor pivot</b><span>26.5 mm in from the side, 35.5 mm in from the front or back edge</span></div>
+    <div class="spec"><b>Ride height</b><span>Castor plate 25 mm below the bottom panel, same as v2</span></div>
+    <div class="spec"><b>Fit check</b><span>No collisions with any part of Lian Li's case model</span></div>
+  </section>
+</div>
