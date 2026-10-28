@@ -3,7 +3,7 @@
 Two 3D-printed bars that put the **Lian Li V3000 PLUS** case on swivel castors, with no drilling or cutting.
 They replace the case's aluminium feet. Each bar runs the full width of the case and screws flush to the
 bottom panel through the original foot screw holes, using the original screws. There's a castor at each
-corner. The case weight goes from the panel into the bar and then the castor, so the plastic only carries
+corner, sticking 20 mm out past the side of the case for a wider stance. The case weight goes from the panel into the bar and then the castor, so the plastic only carries
 compression.
 
 ![The case from below the front-left corner, with both bars and four castors fitted](images/v3_underside.png)
@@ -16,7 +16,7 @@ problems:
 - the case wobbled when the castors swivelled;
 - the plates pinched and flexed.
 
-The v2 design is kept in [V2_INSERTS.md](V2_INSERTS.md).
+The v2 files are in this repo's git history.
 
 ## Parts this was designed for
 
@@ -32,21 +32,25 @@ pattern. For other sizes, see [Customising](#customising).
 
 ## How it works
 
-- **Two bars:** one at the front and one at the rear, each the full case width (279 mm) and 25 mm thick.
+- **Two bars:** one at the front and one at the rear, each 25 mm thick. They run the full case width
+  (279 mm) and stick out 23 mm past each side, so each bar is 325 mm long. All plan-view corners are rounded
+  (10 mm radius).
   - Each bar is screwed flat against the bottom panel across its whole width, using the 3 original foot
     screws at each corner.
   - The front bar has pockets on top for the logo light and the RGB plug. The rear bar has a pocket for a
     small stud near the rear left.
 - **Castors at the corners:**
-  - Each castor plate sits 1.5 mm in from the case side and flush with the front or back edge.
-  - The swivel pivot is 26.5 mm in from the side and 35.5 mm in from the end. With v2 it was about
+  - Each castor plate's long side runs across the case, and the plate sticks out 20 mm past the case side.
+    It sits 3 mm in from the bar's front or back edge, inside the rounded corner.
+  - The swivel pivot is 15 mm in from the side and 28.5 mm in from the end. With v2 it was about
     40 mm and 60 mm in.
-  - The wheels swing out past the edge of the case when they turn, which is what makes the stance wide.
+  - The wheels swing further out past the edge of the case when they turn.
 - **Castor nuts:**
   - The castor nuts drop into hex wells from the top of the bar, and a printed plug goes in on top of
     each nut.
-  - Once the bar is screwed up, the bottom panel holds the plugs and nuts down. The castor bolts then
-    thread in from below.
+  - Once the bar is screwed up, the bottom panel holds the inner plugs and nuts down. The outer wells
+    are outside the case, so nothing covers them: hold those plugs down with a finger while you start
+    each bolt.
 - **Halves:** each bar prints as a left and a right half that bolt together with a half-lap joint in the
   middle.
 - **Height:** the castor plate sits 25 mm below the bottom panel, the same as v2.
@@ -68,13 +72,12 @@ pattern. For other sizes, see [Customising](#customising).
 
 | File | What it is |
 |---|---|
-| `stl/bar_front_left.stl`<br>`stl/bar_front_right.stl`<br>`stl/bar_rear_left.stl`<br>`stl/bar_rear_right.stl` | The four bar halves. Left and right are as seen **facing the front of the case**. Each is labelled on its top face (`FRONT LEFT`, `RL`, …). The front halves are 169 × 80 × 25 mm and the rear halves 169 × 118 × 25 mm. |
-| `stl/castor_nut_plugs.stl` | 18 hex plugs, 18 mm long: 16 to use and 2 spares. |
+| `stl/bar_front_left.stl`<br>`stl/bar_front_right.stl`<br>`stl/bar_rear_left.stl`<br>`stl/bar_rear_right.stl` | The four bar halves. Left and right are as seen **facing the front of the case**. Each is labelled on its top face (`FRONT LEFT`, `RL`, …). The front halves are 192 × 80 × 25 mm and the rear halves 192 × 118 × 25 mm. |
+| `stl/castor_nut_plugs.stl` | 18 hex plugs, 16.5 mm long: 16 to use and 2 spares. |
 | `step/*.step` | The same parts as STEP, for editing in any CAD program. |
 | `bars_build.py` | Parametric FreeCAD script that generates the bar and plug STL and STEP files. |
 | `images/` | Renders of the bars on Lian Li's case model. |
 | `tools/`, `build/fitcheck.py`, `build/mesh_v3.py`, `build/walls.py` | Design and checking scripts (see [Design tools](#design-tools)). |
-| `castor_insert_*`, `nut_plugs.*`, `adaptor_build.py`, `V2_INSERTS.md` | The superseded v2 corner inserts. |
 
 ## What you need
 
@@ -96,7 +99,7 @@ screw (6 mm instead of 8.6 mm), which goes in the forward-most hole.
 
 - **Orientation:** the STLs are already oriented **castor face down**, with the panel side up. The plugs are
   already laid on a flat face. Print everything as it comes.
-- **Plates:** one front half and one rear half fit on a 256 × 256 mm plate together (169 wide, 80 + 118 deep).
+- **Plates:** one front half and one rear half fit on a 256 × 256 mm plate together (192 wide, 80 + 118 deep).
   So the bars take two plates, plus a small one for the plugs, or put the plugs alongside.
 - **Supports:**
   - **Left halves:** none needed.
@@ -120,12 +123,12 @@ screw (6 mm instead of 8.6 mm), which goes in the forward-most hole.
 | Supports | Right halves only, build plate only (or flip) | Off |
 | Brim | Off (on if corners lift) | Off |
 
-Each half is about 260–300 cm³. Expect roughly 0.9–1.1 kg of filament for all four.
+Each half is about 300–365 cm³. Expect roughly 1.1–1.3 kg of filament for all four.
 
 ### Check the prints
 
 - [ ] An M5 nut drops into every hex well and lap pocket by hand and can't spin.
-- [ ] The plugs slide into the castor wells and sit just below the top face, not proud of it.
+- [ ] The plugs slide into the castor wells and sit below the top face, not proud of it.
 - [ ] The two halves of each bar seat flat on each other at the joint, with no rocking.
 - [ ] A test bolt passes freely through each castor hole and case-screw hole.
 
@@ -158,7 +161,9 @@ out. Do one bar at a time.
    - **Front bar:** the short 6 mm screw goes in the forward-most hole at each corner.
 6. **Bolt on the castors.**
    - Use M5×10 + washer, up through the castor plate into the captive nuts. The castor plate's long side
-     runs front to back.
+     runs across the case, sticking out past the side.
+   - The two outer nuts are outside the case, so the panel doesn't hold them: press their plugs down with
+     a finger until each bolt catches.
    - Tighten until snug, then about ¼ turn more. Over-tightening crushes the 2.8 mm of plastic under
      each nut.
    - The castor plate covers the case-screw counterbores at that corner, so step 5 must be done first.
@@ -195,6 +200,8 @@ FreeCADCmd build/fitcheck.py         # place the bars in the case and check for 
 FreeCADCmd build/walls.py            # thinnest wall around each nut cavity
 FreeCADCmd build/mesh_v3.py          # export meshes for the renders
 blender -b --factory-startup --python tools/render_blender.py -- '<json>'   # renders in images/
+python3 tools/stability.py           # tip-over angles and forces with the wheels turned inward
+python3 tools/strength.py            # loads in the bars vs printed PETG strength
 ```
 
 The fit check places all four halves against every part of the case below the panel. It finds no

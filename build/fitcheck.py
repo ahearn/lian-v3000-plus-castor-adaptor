@@ -5,7 +5,7 @@ R = "/home/ahearn/code/Lian3000CastorAdaptor/lian-v3000-plus-castor-adaptor/step
 WB = 25.0
 parts = []
 for pos in ("front", "rear"):
-    for side, x0 in (("left", -139.5), ("right", -29.8)):
+    for side, x0 in (("left", -162.5), ("right", -29.8)):   # left XMin = -(EDGE + BAR_OUT)
         s = Part.read(R + f"bar_{pos}_{side}.step"); s.translate(App.Vector(x0, 0, 0))
         m = App.Matrix()   # (x, y, z) -> case (X, Y, Z)
         if pos == "front": m.A = [1,0,0,0, 0,0,1,-WB, 0,-1,0,343, 0,0,0,1]
@@ -30,3 +30,9 @@ for i in range(len(parts)):
         v = parts[i][1].common(parts[j][1]).Volume
         if v > 0.01: print("OVERLAP", parts[i][0], parts[j][0], round(v, 2))
 print("hits", hits)
+# anything near the bar ends, outside the bottom panel (side panels etc.), that comes down to the bar top
+for label, c in global_shapes(doc):
+    if label in ALU_FEET + REMOVED: continue
+    b = c.BoundBox
+    if (b.XMax > 139.6 or b.XMin < -139.6) and b.YMin < 2.0:
+        print("near side:", label, "YMin %.2f X %.1f..%.1f Z %.1f..%.1f" % (b.YMin, b.XMin, b.XMax, b.ZMin, b.ZMax))

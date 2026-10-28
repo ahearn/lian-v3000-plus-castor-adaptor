@@ -41,10 +41,16 @@ SEAT = 3.0                   # plastic under each screw head = the aluminium foo
                              #   so the original screws engage the panel exactly as before
 
 # ---- castor (ASHGOOB 2": plate 70 x 50 x 1.8, slots 12 x 8 on a 50 x 35 pattern) ----
-PLATE_V, PLATE_Y = 50.0, 70.0
-CAST_V = PLATE_V / 2 + 1.5   # plate 1.5 mm in from the side edge, so the outer nut wells keep a 4.6 mm side wall
-CAST_Y = Y0 + PLATE_Y / 2    # and flush with the front/back edge
-CAST_DV, CAST_DY = 35.0, 50.0
+# The plate's long side runs across the case and sticks out OUT past the side, for a wider stance. (Long side
+# front-to-back would put the inner bolts on top of the case screws at y 50/60.)
+PLATE_V, PLATE_Y = 70.0, 50.0
+OUT = 20.0                   # castor plate edge this far outside the case side
+BAR_OUT = OUT + 3.0          # bar end, so the plate stays inside the rounded corners
+CORNER_R = 10.0              # plan-view corner radius
+PLATE_INSET = 3.0            # plate this far in from the bar's front/back edge, same reason
+CAST_V = PLATE_V / 2 - OUT   # pivot 15 mm in from the side
+CAST_Y = Y0 + PLATE_INSET + PLATE_Y / 2
+CAST_DV, CAST_DY = 50.0, 35.0
 BOLT_D = 5.5
 # M5 nut 8.0 AF x 4.0. +0.4 was too tight on earlier prints (printed holes come out small), so:
 NUT_AF = 8.0 + 0.8           # well across flats - nut drops in by hand, still can't spin
@@ -53,7 +59,7 @@ NUT_FLOOR = 2.8              # M5x10 + washer through the 1.8 mm plate fully eng
 # Castor nuts drop into wells from the bar's top before it goes up; a plug on each nut fills the well to the
 # top, and the panel then holds plug and nut down while the castor bolt is threaded in from below.
 PLUG_FIT = 0.8               # plug is this much smaller across flats than the well (v2 plugs were too tight)
-PLUG_CLR = 0.2               # plug top sits this far below the bar top
+PLUG_CLR = 1.7               # plug top sits this far below the bar top (one inner well opens in the 1.5 mm RGB pocket)
 PLUG_CHAMFER = 0.5           # lead-in on both plug ends
 N_PLUGS = 18                 # 16 + 2 spares
 
@@ -75,10 +81,15 @@ def hexprism(x, y, z0, z1, af, rot=30):
 
 def outline(pos):
     """full bar (both halves) before the split: solid between the top surface and the castor face"""
-    body = box(-EDGE, Y0, 0, EDGE, DEPTH, Z(0))
+    xo = EDGE + BAR_OUT
+    body = box(-xo, Y0, 0, xo, DEPTH, Z(0))
     if pos == "rear":
         for s in (-1, 1):
-            body = body.fuse(box(min(s * REAR_EXT_X, s * EDGE), DEPTH - 1, 0, max(s * REAR_EXT_X, s * EDGE), REAR_EXT_Y, Z(0)))
+            body = body.fuse(box(min(s * REAR_EXT_X, s * xo), DEPTH - 1, 0, max(s * REAR_EXT_X, s * xo), REAR_EXT_Y, Z(0)))
+        body = body.removeSplitter()
+    vert = [e for e in body.Edges if abs(e.BoundBox.XLength) < 1e-6 and abs(e.BoundBox.YLength) < 1e-6]
+    body = body.makeFillet(CORNER_R, vert)   # round every plan-view corner
+    if pos == "rear":
         for x0, x1, y0, y1, w in REAR_POCKETS:
             body = body.cut(box(x0, y0, Z(w), x1, y1, Z(0) + 1))
     else:
@@ -96,11 +107,10 @@ def holes(pos):
         xc = s * (EDGE - CAST_V)
         for dv in (-1, 1):
             xb = xc + dv * CAST_DV / 2
-            outer = abs(xb) > abs(xc)
             for dy in (-1, 1):
                 yb = CAST_Y + dy * CAST_DY / 2
                 cut.append(cyl(BOLT_D, xb, yb, -1, NUT_FLOOR + 1))
-                # flats face +-x: the outer row is 7.5 mm from the side face, so this leaves the most wall there
+                # flats face +-x, toward the bar ends
                 cut.append(hexprism(xb, yb, NUT_FLOOR, Z(0) + 1, NUT_AF, rot=30))
     return Part.makeCompound(cut)
 
