@@ -74,6 +74,7 @@ pattern. For other sizes, see [Customising](#customising).
 |---|---|
 | `stl/bar_front_left.stl`<br>`stl/bar_front_right.stl`<br>`stl/bar_rear_left.stl`<br>`stl/bar_rear_right.stl` | The four bar halves. Left and right are as seen **facing the front of the case**. Each is labelled on its top face (`FRONT LEFT`, `RL`, …). The front halves are 192 × 80 × 25 mm and the rear halves 192 × 118 × 25 mm. |
 | `stl/castor_nut_plugs.stl` | 18 hex plugs, 16.5 mm long: 16 to use and 2 spares. |
+| `bambu/castor_bars_P1S_PETG-HF.3mf` | Bambu Studio project with all parts laid out on two plates. |
 | `step/*.step` | The same parts as STEP, for editing in any CAD program. |
 | `bars_build.py` | Parametric FreeCAD script that generates the bar and plug STL and STEP files. |
 | `images/` | Renders of the bars on Lian Li's case model. |
@@ -97,16 +98,25 @@ screw (6 mm instead of 8.6 mm), which goes in the forward-most hole.
 
 ## Printing (Bambu Lab P1S, Bambu Studio)
 
+**Ready-made project:** open `bambu/castor_bars_P1S_PETG-HF.3mf` in Bambu Studio. It's set up for a P1S
+(0.4 nozzle, textured PEI plate) with Bambu PETG HF and the settings below, already on two plates:
+- **Plate 1:** both rear halves, about 15 hours and 454 g.
+- **Plate 2:** both front halves and the nut plugs, about 13¼ hours and 398 g.
+
+The two right halves are flipped upside down (panel side on the bed), so nothing needs supports. Change
+the filament profile if you use a different PETG, then slice and print each plate.
+
 - **Orientation:** the STLs are already oriented **castor face down**, with the panel side up. The plugs are
-  already laid on a flat face. Print everything as it comes.
+  already laid on a flat face. Print the left halves and plugs as they come; flip the right halves (see
+  Supports).
 - **Plates:** one front half and one rear half fit on a 256 × 256 mm plate together (192 wide, 80 + 118 deep).
   So the bars take two plates, plus a small one for the plugs, or put the plugs alongside.
 - **Supports:**
   - **Left halves:** none needed.
-  - **Right halves:** these carry the upper half of the centre joint, which overhangs. Either:
-    - turn supports on, set to **"on build plate only"**, and check in the preview that support appears
-      only under the joint step; or
-    - flip the right half upside down in the slicer. It then needs no supports.
+  - **Right halves:** these carry the upper half of the centre joint, which overhangs as they come.
+    Flip each right half upside down in the slicer (panel side on the bed); it then needs no supports.
+    The engraved label, pockets and nut wells end up on the bed side and bridge cleanly. The ready-made
+    project already has them flipped.
   - **Plugs:** no supports.
 - **Material:** PETG. It's tougher than PLA if a castor drops off a step, takes heat better, and creeps less
   under a permanent load. Dry it first if it has been sitting out, because wet PETG strings inside the hex
@@ -120,7 +130,7 @@ screw (6 mm instead of 8.6 mm), which goes in the forward-most hole.
 | Wall loops | 5 | 2 |
 | Top / bottom shells | 5 / 5 | 3 / 3 |
 | Sparse infill | 40 % gyroid | 100 % |
-| Supports | Right halves only, build plate only (or flip) | Off |
+| Supports | Off (right halves flipped) | Off |
 | Brim | Off (on if corners lift) | Off |
 
 Each half is about 300–365 cm³. Expect roughly 1.1–1.3 kg of filament for all four.
