@@ -30,8 +30,9 @@ DEPTH = 80.0                 # bar size front-to-back
 # |x| <= 101, from y = 11 inward) has to be slid forward out of the bar's way or removed.
 REAR_POCKETS = [(-95.5, -86.5, 18.5, 27.5, 3.8)]   # XT-001: 6 x 6 mm stud, 3.0 mm deep, x -94..-88, y 20..26
 REAR_EXT_X, REAR_EXT_Y = 104.0, 118.0      # rear corners run back to the old foot's third screw
-# front: logo/LED block hangs 10.2 mm over |x| <= 25.2, y <= 12.2; RGB plug < 1 mm deep at x 70..103
-FRONT_POCKETS = [(-27.0, 27.0, 0.0, 13.5, 11.0), (27.0, 104.0, 0.0, 13.5, 1.5), (70.0, 104.0, 0.0, 31.0, 1.5)]
+# front: logo/LED block hangs 10.2 mm over |x| <= 25.4, y <= 12.2; RGB plug 0.9 mm deep at x 73.5..102.5, y 6.6..7.8.
+# The RGB pocket is closed on all sides, so it bridges cleanly when the right half prints flipped.
+FRONT_POCKETS = [(-27.0, 27.0, 0.0, 13.5, 11.0), (71.0, 105.0, 4.0, 10.5, 1.5)]
 
 # ---- original foot screws (into the panel; v2 test print confirmed these positions) ----
 CASE_HOLES_V = 22.5          # in from the side edge
@@ -94,7 +95,7 @@ def outline(pos):
             body = body.cut(box(x0, y0, Z(w), x1, y1, Z(0) + 1))
     else:
         for x0, x1, y0, y1, w in FRONT_POCKETS:
-            body = body.cut(box(x0, y0 - 1, Z(w), x1, y1, Z(0) + 1))
+            body = body.cut(box(x0, y0 - 1 if y0 <= 0 else y0, Z(w), x1, y1, Z(0) + 1))
     return body.removeSplitter()
 
 def holes(pos):
@@ -119,8 +120,14 @@ def split(pos, body):
     z_top, z_mid = Z(0), Z(0) / 2
     big = 400
     lower = box(-LAP_X, -big, -1, LAP_X - LAP_CLR, big, z_mid)
-    left = body.common(box(-big, -big, -1, -LAP_X, big, big).fuse(lower))
     upper = box(-LAP_X + LAP_CLR, -big, z_mid, LAP_X, big, big)
+    if pos == "front":
+        # the logo pocket leaves only a 1.5 mm skin over the lap; give it to the left half, or it hangs off the
+        # front face of the flipped right half
+        x0, x1, _, y1, w = FRONT_POCKETS[0]
+        lower = lower.fuse(box(x0 + LAP_CLR, -big, z_mid - 1, x1 - LAP_CLR, y1, Z(w)))
+        upper = upper.cut(box(x0, -big, z_mid - 1, x1, y1, big))
+    left = body.common(box(-big, -big, -1, -LAP_X, big, big).fuse(lower))
     right = body.common(box(LAP_X, -big, -1, big, big, big).fuse(upper))
     tip = z_top - LAP_TIP_GAP
     bolt_len, washer = LAP_BOLT[pos]

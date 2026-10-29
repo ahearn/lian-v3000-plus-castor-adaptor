@@ -116,7 +116,9 @@ the filament profile if you use a different PETG, then slice and print each plat
   - **Right halves:** these carry the upper half of the centre joint, which overhangs as they come.
     Flip each right half upside down in the slicer (panel side on the bed); it then needs no supports.
     The engraved label, pockets and nut wells end up on the bed side and bridge cleanly. The ready-made
-    project already has them flipped.
+    project already has them flipped. (The floor of the front bar's logo-light pocket belongs to the
+    front left half, and the RGB-plug pocket is closed on all sides, so nothing on the flipped front
+    right half hangs off its front face.)
   - **Plugs:** no supports.
 - **Material:** PETG. It's tougher than PLA if a castor drops off a step, takes heat better, and creeps less
   under a permanent load. Dry it first if it has been sitting out, because wet PETG strings inside the hex
